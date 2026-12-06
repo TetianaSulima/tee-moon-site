@@ -2369,3 +2369,178 @@ main.series-page .series-img {
   main.pf-page .pf-grid { grid-template-columns: repeat(2, minmax(0, 110px)); gap: 15px; }
   main.prints .prints-gallery { grid-template-columns: repeat(2, minmax(0, 110px)); gap: 15px; }
 }
+
+
+/* =======================================================================
+   TEE MOON | Gallery refresh, 2026-12-06
+   - Homepage: just the existing single-image-per-slide banner
+   - Portfolio: 2 generous tiles across, 1 on phones, mixed orientations
+   - CONTACT: portrait on phone; MailerLite on CONTACT only
+   - All site copy: matching business-card graphite #555555
+   ======================================================================= */
+:root {
+  --gallery-ink: #555555;
+  --gallery-copy: #555555;
+  --gallery-muted: #666666;
+  --gallery-gold: #B49A60;
+  --gallery-gold-light: #CAB47F;
+  --tm-footer-gold: #B49A60;
+  --tm-footer-gold-hover: #C9AE71;
+}
+html, body { color: #555555; }
+body, body p, body li, body label,
+body main, body .slot-text, body .description,
+body .pf-title, body .pf-more,
+body .navigation a, body .header .tm-brand-name,
+body .header .tm-brand-subtitle,
+body .contact-page-form input, body .contact-page-form textarea,
+body .contact-page-form input::placeholder, body .contact-page-form textarea::placeholder,
+body .footer.tm-minimal-footer, body .footer.tm-minimal-footer .tm-social,
+body .footer.tm-minimal-footer .copyright,
+body .footer.tm-minimal-footer .follow h2,
+body .footer.tm-minimal-footer .contact-description,
+body .about-page h1, body .about-page h2,
+body .pf-page h1, body .prints h1,
+body .contact-page h1, body .series-page h1,
+body .series-page h2, body .list-page h1 {
+  color: #555555;
+}
+body .header .navigation a.active { color: #555555; border-color: var(--gallery-gold); }
+body .footer.tm-minimal-footer .follow h2 { color: #555555; }
+body .contact-page-form button,
+body .footer.tm-minimal-footer .subscribe button,
+body .contact-button,
+body .about-cv-download {
+  color: #555555;
+}
+body .contact-page-form button { background: var(--gallery-gold); border-color: var(--gallery-gold); }
+body .contact-page-form button:hover { background: var(--tm-footer-gold-hover); border-color: var(--tm-footer-gold-hover); color: #555555; }
+/* HOME no longer reprints ABOUT/PORTFOLIO. The slider itself remains editable. */
+body:has(> main.home-page) { min-height: 100svh; display: flex; flex-direction: column; }
+body > .home-page { flex: 1 1 auto; width: min(960px, 95%); display:flex; flex-direction:column; justify-content:center; margin: 0 auto; min-height: 180px; }
+body > .home-page .home-hero { width: 100%; margin: 26px auto 31px; }
+body > .home-page .home-hero-image { height: clamp(140px, 15.5vw, 170px); }
+/* FOOTER: a small single-row FOLLOW ME, social links and discreet copyright. */
+.footer.tm-minimal-footer {
+  padding: 14px 18px 11px;
+  min-height: 0;
+  background: #faf8f2;
+}
+.footer.tm-minimal-footer .follow { display:flex; justify-content:center; align-items:center; gap:16px; flex-wrap:wrap; }
+.footer.tm-minimal-footer .follow h2 { font: 500 12px/1.4 'Montserrat',sans-serif; letter-spacing: .08em; margin:0; }
+.footer.tm-minimal-footer .tm-socials { gap: 13px; }
+.footer.tm-minimal-footer .tm-social { font-size: 18px; height:24px; width:23px; }
+.footer.tm-minimal-footer .copyright {
+  width:auto; max-width:960px; margin: 9px auto 0;
+  padding: 8px 0 0; font-size: 10px;
+  border-top: 1px solid #e6e0d5;
+}
+.footer.tm-minimal-footer .footer-content { display:none !important; }
+/* PORTFOLIO: broad gallery prints, with mixed orientations contained, not cropped. */
+main.pf-page { width: min(1050px, 94%); }
+main.pf-page .pf-grid {
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(33px, 4vw, 60px) clamp(20px, 5vw, 70px);
+  max-width: 980px; margin: 0 auto;
+  justify-content: center;
+}
+main.pf-page .pf-item { min-width:0; width:100%; }
+main.pf-page .pf-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+main.pf-page .pf-title { font-family:'Montserrat',sans-serif; margin-top:14px; font-size:16px; line-height:1.45; color:#555555; }
+main.pf-page .pf-more { font-family:'Montserrat',sans-serif; font-size:10px; font-weight:500; color:#555555; }
+@media(max-width: 680px){
+  main.pf-page {width:min(560px, 92%);}
+  main.pf-page .pf-grid { grid-template-columns: minmax(0, 1fr); gap: 35px; }
+  main.pf-page .pf-title { margin-top: 11px; }
+}
+/* CONTACT: show the vertical portrait vertically on phones, without turning it into a strip. */
+@media(max-width: 760px) {
+  .contact-page-panel .contact-page-photo-placeholder {
+    width:100%; min-height:0;
+    aspect-ratio: 2 / 3;
+    background-size: contain !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-color: #faf8f2 !important;
+  }
+}
+/* Newsletter has its own quiet section under CONTACT. Native CAPTCHA size is preserved. */
+.contact-page .tm-contact-newsletter {
+  width:min(640px, calc(100% - 12px));
+  margin: 54px auto 35px;
+  padding: 25px 0 0;
+  border-top: 1px solid var(--gallery-gold);
+  text-align:center;
+  color: #555555;
+}
+.contact-page .tm-contact-newsletter .subscribe { padding:0; text-align:center; }
+.contact-page .tm-contact-newsletter .subscribe > h3 {
+  color:#555555;
+  font:500 17px/1.4 'Montserrat',Arial,sans-serif;
+  letter-spacing:.045em; margin:0 0 12px;
+}
+.contact-page .tm-contact-newsletter #mlb2-48877838,
+.contact-page .tm-contact-newsletter #mlb2-48877838 .ml-form-embedWrapper,
+.contact-page .tm-contact-newsletter #mlb2-48877838 .ml-form-align-center {
+  width:100% !important; max-width:100% !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+.contact-page .tm-contact-newsletter #mlb2-48877838 .ml-form-embedContent,
+.contact-page .tm-contact-newsletter #mlb2-48877838 .ml-form-embedContent p {
+  color:#555555 !important;
+  font: 14px/1.6 'Manrope',Arial,sans-serif !important;
+  margin:0 0 15px !important;
+  text-align:center;
+}
+.contact-page .tm-contact-newsletter #mlb2-48877838 form.ml-block-form {
+  max-width: 420px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+.contact-page .tm-contact-newsletter #mlb2-48877838 .ml-form-formContent,
+.contact-page .tm-contact-newsletter #mlb2-48877838 .ml-form-fieldRow,
+.contact-page .tm-contact-newsletter #mlb2-48877838 .ml-field-group,
+.contact-page .tm-contact-newsletter #mlb2-48877838 input[type=email] {
+  width:100% !important;
+  max-width:420px !important;
+  box-sizing:border-box;
+}
+.contact-page .tm-contact-newsletter #mlb2-48877838 input[type=email] {
+  color:#555555 !important;
+  background:#fffefa !important;
+  border:1px solid #c8c1b4 !important;
+  min-height:44px; padding:10px 13px;
+  font:14px/1.4 'Manrope',sans-serif;
+}
+.contact-page .tm-contact-newsletter #mlb2-48877838 .ml-form-recaptcha {
+  float:none !important; width:304px; max-width:100%;
+  margin: 0 auto !important; padding:0; text-align:center;
+}
+.contact-page .tm-contact-newsletter #mlb2-48877838 .ml-form-embedSubmit {
+  margin:0 auto !important; width: min(170px, 100%); float:none !important;
+}
+.contact-page .tm-contact-newsletter #mlb2-48877838 .ml-form-embedSubmit button.primary {
+  display:block; width:100% !important; min-height:42px;
+  background:var(--gallery-gold) !important; color:#555555 !important;
+  border:1px solid var(--gallery-gold) !important;
+  border-radius:0 !important; padding:9px 12px !important;
+  font:600 12px/1.4 'Montserrat',Arial,sans-serif !important;
+  text-transform:uppercase;
+}
+.contact-page .tm-contact-newsletter #mlb2-48877838 .ml-form-successContent p,
+.contact-page .tm-contact-newsletter #mlb2-48877838 .ml-form-successContent h4 {color:#555555;}
+@media(max-width:450px) {
+  .contact-page .tm-contact-newsletter {margin-top:38px; padding-top:22px;}
+  .contact-page .tm-contact-newsletter #mlb2-48877838 form.ml-block-form { max-width: 100%; }
+}

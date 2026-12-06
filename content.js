@@ -306,8 +306,22 @@
       follow.appendChild(socials);
     }
 
-    const newsletterHeading = footer.querySelector('.subscribe h3');
-    if (newsletterHeading) newsletterHeading.textContent = 'NEWSLETTER';
+    // Newsletter belongs only on CONTACT, away from the tiny social footer.
+    // Moving the original form preserves the MailerLite embed and reCAPTCHA logic.
+    const newsletter = footer.querySelector('.subscribe');
+    const contactMain = document.querySelector('main.contact-page');
+    if (newsletter && contactMain) {
+      const section = document.createElement('section');
+      section.className = 'tm-contact-newsletter';
+      section.setAttribute('aria-label', 'Newsletter');
+      const heading = newsletter.querySelector('h3');
+      if (heading) heading.textContent = 'NEWSLETTER';
+      section.appendChild(newsletter);
+      contactMain.appendChild(section);
+    } else if (newsletter) {
+      newsletter.remove();
+    }
+    footer.querySelector('.footer-content')?.remove();
   }
 
   function forms() {
