@@ -25,7 +25,6 @@
   "exh.img.1": "images/content/f3f818963d0edcb343becdab.jpg",
   "portfolio.img.1": "images/content/f0f31f2cb8db056854d7e3d3.jpg",
   "portfolio.title.1|en": "Awake",
-  "portfolio.img.2": "images/content/7538a955031aae24a16e197a.jpg",
   "portfolio.img.3": "images/content/578aa7ae0335ae900b0b92fc.jpg",
   "portfolio.img.4": "images/content/6590be99f4a125441dd77ec4.jpg",
   "portfolio.img.5": "images/content/4fcb7834c1037bee17419bfc.jpg",
@@ -67,6 +66,7 @@
   "s1.intro|uk": "\n\n«Пробудження» досліджує момент, коли жінка починає вивільнятися з ролей та очікувань, нав’язаних їй ззовні.\nФрагменти тіла переплітаються зі строгими лініями чоловічого костюма, створюючи сюрреалістичну форму, що балансує між приховуванням і самовираженням.\nВона більше не є лише об’єктом погляду. Тепер вона дивиться у відповідь.\nЦей образ — грайливий, але водночас тривожний — відображає тихий акт спротиву: пробудження сутності, яка більше не бажає залишатися непоміченою.\nЦифровий фотомонтаж",
   "portfolio.title.1|uk": "Awake",
   "portfolio.title.2|en": "She Was Assembled",
-  "s2.intro|en": "he Was Assembled explores femininity as something carefully created and arranged.\nUsing fabric, color, and simple geometric forms, the body becomes both real and artificial — soft, fragmented, and delicately composed.\nThe work moves between intimacy and construction, reflecting on how femininity and identity are shaped and performed.",
-  "s2.img.2": "images/content/5e9b3a37e61d431d7c3e90f3.jpg"
+  "s2.intro|en": "She Was Assembled explores femininity as something carefully created and arranged.\nUsing fabric, color, and simple geometric forms, the body becomes both real and artificial — soft, fragmented, and delicately composed.\nThe work moves between intimacy and construction, reflecting on how femininity and identity are shaped and performed.",
+  "s2.img.2": "images/content/5e9b3a37e61d431d7c3e90f3.jpg",
+  "portfolio.img.2": "images/content/4644ce144cc04f783a2ce198.jpg"
 }
