@@ -25,7 +25,6 @@
   "exh.img.1": "images/content/f3f818963d0edcb343becdab.jpg",
   "portfolio.img.1": "images/content/f0f31f2cb8db056854d7e3d3.jpg",
   "portfolio.title.1|en": "Awake",
-  "portfolio.img.3": "images/content/578aa7ae0335ae900b0b92fc.jpg",
   "portfolio.img.4": "images/content/6590be99f4a125441dd77ec4.jpg",
   "portfolio.img.5": "images/content/4fcb7834c1037bee17419bfc.jpg",
   "portfolio.img.6": "images/content/9de84ef7230d44f1933eb61d.jpg",
@@ -68,5 +67,9 @@
   "portfolio.title.2|en": "She Was Assembled",
   "s2.intro|en": "She Was Assembled explores femininity as something carefully created and arranged.\nUsing fabric, color, and simple geometric forms, the body becomes both real and artificial — soft, fragmented, and delicately composed.\nThe work moves between intimacy and construction, reflecting on how femininity and identity are shaped and performed.",
   "s2.img.2": "images/content/5e9b3a37e61d431d7c3e90f3.jpg",
-  "portfolio.img.2": "images/content/4644ce144cc04f783a2ce198.jpg"
+  "portfolio.img.2": "images/content/4644ce144cc04f783a2ce198.jpg",
+  "portfolio.img.3": "images/content/8a52db4c6318ef374d3fd999.jpg",
+  "s3.intro|en": "Shelter is about the need to find safety within ourselves. It shows the quiet space we create inside when the outside world feels uncertain or overwhelming. The work reflects how vulnerability and strength can exist together, and how turning inward can become a form of protection, comfort, and resilience.",
+  "s3.img.2": "images/content/7eaf44185a0d13e421bab5eb.jpg",
+  "portfolio.title.3|en": "Shelter "
 }
