@@ -2275,3 +2275,97 @@ main .pf-more {
   .pf-page .pf-title { font-size: 15px; }
   .pf-page .pf-more { font-size: 9px; }
 }
+
+
+/* ========================================================================
+   TEE MOON | COMPACT PREVIEWS + MIXED PORTRAIT/LANDSCAPE SUPPORT | 2026-12-06
+   Preview tiles are ~half the original visual scale. Original uploaded
+   image proportions are preserved: neither portrait nor landscape is cropped.
+   The banner, header, About photos and the full series-gallery tile sizes
+   remain unchanged. Existing background-image values are set by content.js.
+   ======================================================================== */
+
+/* Square, unobtrusive preview frames support both orientations. */
+.home-page .home-portfolio-item,
+main.pf-page .pf-img,
+main.prints .print-item,
+main.list-page .list-img,
+main.art-fashion-page .art-fashion-item,
+main.art-fashion-page .art-fashion-details-thumbnails div {
+  aspect-ratio: 1 / 1;
+  background-size: contain !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Home selected works: 112px instead of ~185px wide. */
+.home-page .home-portfolio-grid {
+  grid-template-columns: repeat(3, minmax(0, 112px));
+  justify-content: center;
+  gap: clamp(15px, 3.4vw, 38px);
+}
+
+/* Portfolio listing: small centered previews; READ MORE stays in place. */
+main.pf-page .pf-grid {
+  grid-template-columns: repeat(4, minmax(0, 122px));
+  justify-content: center;
+  column-gap: clamp(16px, 2.3vw, 30px);
+  row-gap: 34px;
+}
+main.pf-page .pf-item { min-width: 0; }
+main.pf-page .pf-title { margin-top: 10px; }
+
+/* Prints/archival listing thumbnails scale down too. */
+main.prints .prints-gallery {
+  width: min(500px, 100%);
+  grid-template-columns: repeat(3, minmax(0, 126px));
+  justify-content: center;
+  gap: 24px;
+}
+main.list-page .list-item {
+  grid-template-columns: minmax(0, 125px) minmax(0, 1fr);
+  gap: 22px;
+}
+main.art-fashion-page .art-fashion-gallery {
+  grid-template-columns: repeat(6, minmax(0, 110px));
+  justify-content: center;
+  gap: 12px;
+}
+
+/* The individual project pages retain their large 3-column gallery.
+   Only background fit changes, to show landscape uploads uncropped. */
+main.series-page .series-img {
+  background-size: contain !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+
+@media (max-width: 700px) {
+  .home-page .home-portfolio-grid {
+    max-width: 386px;
+    margin-inline: auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  main.pf-page .pf-grid {
+    grid-template-columns: repeat(2, minmax(0, 126px));
+    column-gap: 20px;
+    row-gap: 26px;
+  }
+  main.prints .prints-gallery {
+    grid-template-columns: repeat(2, minmax(0, 126px));
+    gap: 18px;
+  }
+  main.list-page .list-item {
+    grid-template-columns: minmax(0, 95px) minmax(0, 1fr);
+    gap: 14px;
+  }
+  main.art-fashion-page .art-fashion-gallery {
+    grid-template-columns: repeat(3, minmax(0, 105px));
+    gap: 10px;
+  }
+}
+@media (max-width: 380px) {
+  main.pf-page .pf-grid { grid-template-columns: repeat(2, minmax(0, 110px)); gap: 15px; }
+  main.prints .prints-gallery { grid-template-columns: repeat(2, minmax(0, 110px)); gap: 15px; }
+}
