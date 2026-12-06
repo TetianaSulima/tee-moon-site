@@ -2888,3 +2888,213 @@ main.contact-page .contact-page-form button {
   main.contact-page .tm-contact-newsletter #mlb2-48877838 form.ml-block-form { max-width: 100%; }
   main.contact-page .tm-contact-newsletter #mlb2-48877838 .ml-form-recaptcha { max-width: 100%; }
 }
+
+/* ========================================================================
+   TEE MOON | Fine-tuning | 2026-12-06
+   Requested: tighter CONTACT follow row; ABOUT copy on left with image on
+   right, centered as a composition; PORTFOLIO previews 10% shorter.
+   No PRINTS selectors or content/JS alterations.
+   ======================================================================== */
+
+/* CONTACT: a narrower FOLLOW ME row framed by short, gold side rules. */
+main.contact-page > .tm-contact-follow {
+  width: min(650px, 100%);
+  max-width: 100%;
+  padding: 3px 0 6px;
+  margin: 0 auto 5px;
+  flex-wrap: nowrap;
+  gap: 11px;
+}
+main.contact-page > .tm-contact-follow::before,
+main.contact-page > .tm-contact-follow::after {
+  content: '';
+  display: block;
+  flex: 1 1 55px;
+  max-width: 135px;
+  height: 1px;
+  background: var(--tm-accent-gold, #B49A60);
+}
+main.contact-page > .tm-contact-follow h2 {
+  font-size: 11px;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+main.contact-page > .tm-contact-follow .tm-socials {
+  gap: 10px;
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+main.contact-page > .tm-contact-follow .tm-social {
+  width: 22px;
+  height: 22px;
+  font-size: 17px;
+}
+main.contact-page > .tm-contact-newsletter {
+  margin-top: 2px;
+  border-top: 0;
+}
+
+/* ABOUT: image always on the right, text on the left; center the
+   text within its column and align the two elements vertically. */
+main.about-page .about-bio,
+main.about-page .about-statement-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 39%);
+  align-items: center;
+  column-gap: clamp(25px, 4vw, 55px);
+}
+main.about-page .about-bio-main {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  padding-top: 0;
+  text-align: center;
+}
+main.about-page .bio-photo-placeholder {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  align-self: center;
+  width: 100%;
+  min-height: 0;
+  background-position: center !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+}
+main.about-page .about-bio-main .bio-copy-placeholder,
+main.about-page .about-bio-main .bio-copy-placeholder .slot-text,
+main.about-page .about-statement-layout .stmt-copy,
+main.about-page .about-statement-layout .stmt-copy .slot-text {
+  text-align: center;
+}
+main.about-page .about-statement-layout .stmt-photo {
+  justify-self: center;
+  align-self: center;
+  width: 100%;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+main.about-page h2,
+main.about-page .about-statement > h2,
+main.about-page .about-exhibitions,
+main.about-page .about-publications,
+main.about-page .about-cv {
+  text-align: center;
+}
+main.about-page h2::after,
+main.about-page .about-bio-main h2::after,
+main.about-page .about-statement h2::after,
+main.about-page .about-exhibitions h2::after,
+main.about-page .about-publications h2::after,
+main.about-page .about-cv h2::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+main.about-page .about-exhibitions-text,
+main.about-page .about-publications-text,
+main.about-page .about-exhibitions-text .slot-text,
+main.about-page .about-publications-text .slot-text {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* PORTFOLIO only: square preview -> 90%-height preview.
+   'contain' remains from earlier rules, so vertical and horizontal images
+   remain uncropped. Titles and READ MORE are directly below the image. */
+main.pf-page .pf-img {
+  aspect-ratio: 10 / 9 !important;
+  background-size: contain !important;
+}
+main.pf-page .pf-title { margin-top: 10px; }
+
+@media (max-width: 700px) {
+  main.about-page .about-bio,
+  main.about-page .about-statement-layout {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 18px;
+  }
+  main.about-page .about-bio-main {
+    grid-column: 1;
+    grid-row: 1;
+    text-align: center;
+  }
+  main.about-page .bio-photo-placeholder {
+    grid-column: 1;
+    grid-row: 2;
+    width: min(330px, 100%);
+  }
+  main.about-page .about-statement-layout .stmt-photo {
+    width: min(330px, 100%);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  main.about-page .about-bio-main,
+  main.about-page .about-statement > h2,
+  main.about-page .about-statement-layout .stmt-copy,
+  main.about-page .about-exhibitions,
+  main.about-page .about-publications,
+  main.about-page .about-cv,
+  main.about-page .bio-copy-placeholder,
+  main.about-page .about-exhibitions-text,
+  main.about-page .about-publications-text,
+  main.about-page .about-exhibitions-text .slot-text,
+  main.about-page .about-publications-text .slot-text {
+    text-align: center;
+  }
+  main.about-page h2::after,
+  main.about-page .about-bio-main h2::after,
+  main.about-page .about-exhibitions h2::after,
+  main.about-page .about-publications h2::after {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  main.contact-page > .tm-contact-follow { gap: 8px; }
+  main.contact-page > .tm-contact-follow::before,
+  main.contact-page > .tm-contact-follow::after { flex-basis: 10px; }
+}
+
+/* =======================================================================
+   TEE MOON | PRINTS introduction above images | 2026-12-06
+   Text on the left, CONTACT ME on the right; gallery appears beneath.
+   Scoped to PRINTS, preserves portfolio, About, contact and admin styles.
+   ======================================================================= */
+main.prints .prints-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: clamp(20px, 4vw, 55px);
+  width: min(960px, 100%);
+  margin: 0 auto 30px;
+}
+main.prints .prints-intro .description {
+  margin: 0;
+  min-width: 0;
+  text-align: left;
+}
+main.prints .prints-intro .description p:empty {
+  display: none;
+}
+main.prints .prints-intro .contact-button {
+  margin: 0;
+  justify-self: end;
+  align-self: center;
+  white-space: nowrap;
+  max-width: 100%;
+  text-align: center;
+}
+main.prints .prints-gallery {
+  margin-top: 0;
+}
+@media (max-width: 650px) {
+  main.prints .prints-intro {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 16px;
+    margin-bottom: 22px;
+  }
+  main.prints .prints-intro .contact-button {
+    justify-self: end;
+    white-space: normal;
+  }
+}
