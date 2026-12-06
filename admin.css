@@ -61,3 +61,27 @@ main a{cursor:default}
 .banner .bn[hidden] { display: none !important; }
 .banner .bn-dots span.on { background: #b38a35; }
 @media(max-width:700px) { .banner .bn-tools .bn { font-size: 10px; padding: 5px 7px; } }
+
+/* PRINTS editor: keep empty text fields visible and editable.
+   The public site hides blank paragraphs, but the studio must show them. */
+main.prints .prints-intro .description p.slot-edit:empty {
+  display: block !important;
+}
+main.prints .prints-intro .description p.slot-edit {
+  min-height: 1.8em;
+  cursor: text;
+}
+
+/* Studio auto-sync: editing overlays on the published page layout. */
+.tm-studio-newsletter-placeholder {
+  width: min(100%, 1030px); margin: 14px auto 22px;
+  padding: 13px 16px; border: 1px dashed #b49a60;
+  background: #faf8f2; color: #555; font: 500 12px/1.5 Montserrat, Arial, sans-serif;
+}
+footer.tm-minimal-footer .tm-socials { display:flex;gap:16px;align-items:center;justify-content:center; }
+footer.tm-minimal-footer .tm-social { color:#b49a60;text-decoration:none;font-size:17px; }
+footer.tm-minimal-footer .follow h2 { margin:0; }
+/* Keep edit targets that are blank visible; production may hide them. */
+main.about-page .about-publications, main.about-page .about-statement { display:block; }
+main.about-page .about-publications .slot-text:empty,
+main.about-page .about-statement .slot-text:empty { min-height:2em; }

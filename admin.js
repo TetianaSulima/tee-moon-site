@@ -10,8 +10,13 @@
     bio: `<main class="bio-page"><h1>BIO</h1><section class="bio-layout"><div class="bio-photo-placeholder"></div>
       <div class="bio-copy-placeholder"><a href="#" class="home-button">CONTACT ME</a></div></section></main>`,
     cv: `<main class="cv-page"><h1>CV</h1><section class="cv-layout"><div class="cv-photo-placeholder"></div><div class="cv-text-placeholder"></div></section></main>`,
-    prints: `<main class="prints"><h1>PRINTS</h1><div class="prints-gallery">${rep('<div class="print-item"></div>', 3)}</div>
-      <div class="description">${rep('<p></p>', 5)}</div><a href="#" class="contact-button">CONTACT ME</a></main>`,
+    prints: `<main class="prints">
+      <div class="prints-intro">
+        <div class="description">${rep('<p></p>', 5)}</div>
+        <a href="#" class="contact-button">CONTACT ME</a>
+      </div>
+      <div class="prints-gallery">${rep('<div class="print-item"></div>', 3)}</div>
+    </main>`,
     art: `<main class="art-fashion-page"><section class="art-fashion-intro"><div class="art-fashion-intro-image"></div><div class="art-fashion-intro-copy"></div></section>
       <section class="art-fashion-gallery">${rep('<div class="art-fashion-item"></div>', 6)}</section>
       <section class="art-fashion-gallery art-fashion-gallery-secondary">${rep('<div class="art-fashion-item"></div>', 6)}</section>
@@ -299,13 +304,84 @@
     }
   }
 
-  function render() {
-    document.querySelector('main').outerHTML = T[page];
-    $('#pageName').textContent = NAMES[page] + ' · язык текста: ' + lang.toUpperCase();
-    document.querySelectorAll('.navigation a[data-page]').forEach(a => a.classList.toggle('active', a.dataset.page === page || (/^s\d$/.test(page) && a.dataset.page === 'portfolio')));
-    document.querySelectorAll('.language-switch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.language === lang)));
-    TM_SLOTS.filter(s => s.k.startsWith(page + '.') || s.k.startsWith('global.') || s.pg === page || (page === 'about' && (/^(bio|artist)\./.test(s.k) || s.k === 'exh.text.1'))).forEach(bind);
+  // The public HTML is the single source of truth for PAGE LAYOUT.
+  // We load its <main> for the editor rather than copying templates into admin.js.
+  // This keeps edits to HOME, ABOUT, PRINTS, etc. in sync on the next studio refresh.
+  // Site styling already comes from the same style.css/pages.css files.
+  const SITE_FILES = {
+    home: 'home.html', about: 'about.html', portfolio: 'portfolio.html',
+    prints: 'prints.html', contact: 'contact.html',
+    bio: 'bio.html', cv: 'cv.html', artist: 'artist-statement.html',
+    art: 'art-fashion.html', exh: 'exhibitions.html', pub: 'publications.html'
+  };
+  for (let n = 1; n <= 8; n++) SITE_FILES['s' + n] = 'series-' + n + '.html';
+  let renderRequest = 0;
+  async function siteMain(pg) {
+    const path = SITE_FILES[pg];
+    if (!path) throw new Error('Нет публичной страницы для ' + pg);
+    const response = await fetch('./' + path, { cache: 'no-store' });
+    if (!response.ok) throw new Error(path + ': HTTP ' + response.status);
+    const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+    const main = doc.querySelector('main');
+    if (!main) throw new Error('В ' + path + ' нет элемента <main>');
+    return document.importNode(main, true);
+  }
+  async function render() {
+    const request = ++renderRequest;
+    const currentPage = page;
+    // A network refresh ensures the editor reflects the HTML currently published
+    // on GitHub Pages, even after a design change made outside the studio.
+    let main;
+    let usedFallback = false;
+    try {
+      main = await siteMain(currentPage);
+    } catch (err) {
+      // An explicit fallback is safer than a blank editor if Pages is unavailable.
+      console.warn('Tee Moon studio: cannot fetch public page markup', err);
+      usedFallback = true;
+      const tpl = document.createElement('template');
+      tpl.innerHTML = T[currentPage] || '<main></main>';
+      main = tpl.content.querySelector('main') || document.createElement('main');
+    }
+    if (request !== renderRequest) return; // Ignore late responses after navigation.
+    const previousMain = document.querySelector('body > main');
+    if (!previousMain) return;
+    previousMain.replaceWith(main);
+    // On the public site, empty publications are hidden. In the studio they must
+    // remain visible so that the artist can add the first publication.
+    if (currentPage === 'contact') {
+      const formArea = main.querySelector('.contact-page-panel');
+      if (formArea) {
+        const note = document.createElement('div');
+        note.className = 'tm-studio-newsletter-placeholder';
+        note.textContent = 'NEWSLETTER · Форма MailerLite с CAPTCHA видна на опубликованной странице CONTACT. Здесь редактируются тексты и фотографии.';
+        formArea.before(note);
+      }
+    }
+    const publications = main.querySelector('.about-publications');
+    if (publications) publications.hidden = false;
+    $('#pageName').textContent = (NAMES[currentPage] || currentPage.toUpperCase()) +
+      ' · язык текста: ' + lang.toUpperCase();
+    document.querySelectorAll('.navigation a[data-page]').forEach(a =>
+      a.classList.toggle('active', a.dataset.page === currentPage || (/^s\d$/.test(currentPage) && a.dataset.page === 'portfolio')));
+    document.querySelectorAll('.language-switch button').forEach(b =>
+      b.setAttribute('aria-pressed', String(b.dataset.language === lang)));
+    TM_SLOTS.filter(s => s.k.startsWith(currentPage + '.') ||
+      s.k.startsWith('global.') || s.pg === currentPage ||
+      (currentPage === 'about' && (/^(bio|artist)\./.test(s.k) || s.k === 'exh.text.1'))
+    ).forEach(bind);
     fillNav();
+    const existingNotice = document.getElementById('tmLayoutNotice');
+    if (existingNotice) existingNotice.remove();
+    if (usedFallback) {
+      const notice = document.createElement('p');
+      notice.id = 'tmLayoutNotice';
+      notice.setAttribute('role', 'alert');
+      notice.textContent = 'Не удалось загрузить актуальную разметку сайта. ' +
+        'Показан резервный макет. Тексты и фото редактируются, но внешний вид может отличаться.';
+      notice.style.cssText = 'padding:10px 20px;background:#fff0d8;color:#5a412b;margin:0;';
+      document.querySelector('.admin-info').after(notice);
+    }
     scrollTo(0, 0);
   }
 
@@ -363,6 +439,23 @@
       publishBtn.disabled = false;
     }
   };
+  // The studio is an editor, not a second working contact/newsletter site.
+  // Keep its footer compact so the old sample forms do not masquerade as live forms.
+  const studioFooter = document.querySelector('footer.footer');
+  if (studioFooter) {
+    studioFooter.classList.add('tm-minimal-footer');
+    studioFooter.querySelector('.footer-content')?.remove();
+    const follow = studioFooter.querySelector('.follow');
+    if (follow) {
+      follow.querySelector('.socials')?.remove();
+      const social = document.createElement('div');
+      social.className = 'tm-socials';
+      social.innerHTML = '<a class="tm-social" href="https://www.facebook.com/teemoonart/" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i></a>' +
+        '<a class="tm-social" href="https://www.instagram.com/tee_moon_/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>' +
+        '<a class="tm-social" href="contact.html" aria-label="Contact"><i class="fa-solid fa-envelope"></i></a>';
+      follow.appendChild(social);
+    }
+  }
   // Match the public masthead in the visual editor.
   const header = document.querySelector('header.header');
   const logo = header && header.querySelector('.logo');
