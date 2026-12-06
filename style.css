@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Montserrat:wght@400;500;600;700&display=swap');
 
 
 * {
@@ -2197,4 +2197,81 @@ main .pf-more {
 }
 @media (prefers-reduced-motion: reduce) {
   .home-page .home-hero-image .tm-slide { transition: none !important; }
+}
+
+
+/* ====================================================================
+   TEE MOON — MONTSERRAT HEADINGS — 2026-12-06
+   Typography only; preserve page layout, gallery, logo, forms, admin.
+   Cormorant was used through --gallery-serif, so retain alias to avoid
+   rewriting established theme rules and overriding the HOME bio text.
+   ==================================================================== */
+:root {
+  --gallery-heading: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+  --gallery-serif: var(--gallery-heading);
+}
+
+/* Legible identity between the logo and the navigation */
+.header .tm-brand-name {
+  font-family: var(--gallery-heading);
+  font-weight: 500;
+  letter-spacing: .075em;
+}
+.header .tm-brand-subtitle {
+  font-family: var(--gallery-heading);
+  font-weight: 500;
+}
+
+/* All display titles: home, about, portfolio, prints, contact, series. */
+.home-page h2,
+.about-page > h1,
+.about-page h2,
+.prints h1,
+.contact-page > h1,
+.pf-page > h1,
+.series-page > h1,
+.stmt-page > h1,
+.list-page > h1,
+.art-fashion-page > h1,
+.footer.tm-minimal-footer .follow h2,
+.footer.tm-minimal-footer .subscribe h3 {
+  font-family: var(--gallery-heading);
+  font-weight: 500;
+}
+
+/* Section headlines keep their size and long gold rules. */
+.home-page .home-bio > h2,
+.home-page .home-portfolio > h2 {
+  font-family: var(--gallery-heading);
+  font-weight: 500;
+  letter-spacing: .045em;
+}
+
+/* Portfolio project titles, including both languages. */
+.pf-page .pf-title {
+  font-family: var(--gallery-heading);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: .01em;
+}
+
+/* Subtle secondary action under each project: READ MORE / ДІЗНАТИСЬ БІЛЬШЕ. */
+.pf-page .pf-more {
+  font-family: var(--gallery-heading);
+  font-size: 9.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: .045em;
+}
+
+/* The home-page biography is content, not a headline. Keep readable Manrope. */
+.home-page .home-bio-text h3,
+.home-page .home-bio-text p {
+  font-family: var(--gallery-sans);
+  font-weight: 400;
+}
+@media (max-width: 700px) {
+  .pf-page .pf-title { font-size: 15px; }
+  .pf-page .pf-more { font-size: 9px; }
 }
