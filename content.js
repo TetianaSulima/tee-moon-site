@@ -311,13 +311,20 @@
     const newsletter = footer.querySelector('.subscribe');
     const contactMain = document.querySelector('main.contact-page');
     if (newsletter && contactMain) {
+      // CONTACT starts with the social links, then one compact newsletter row,
+      // then the photo and the Formspree contact form.
+      if (follow) {
+        follow.classList.add('tm-contact-follow');
+        contactMain.insertBefore(follow, contactMain.firstChild);
+      }
       const section = document.createElement('section');
       section.className = 'tm-contact-newsletter';
       section.setAttribute('aria-label', 'Newsletter');
       const heading = newsletter.querySelector('h3');
       if (heading) heading.textContent = 'NEWSLETTER';
       section.appendChild(newsletter);
-      contactMain.appendChild(section);
+      const contactPanel = contactMain.querySelector('.contact-page-panel');
+      contactMain.insertBefore(section, contactPanel || null);
     } else if (newsletter) {
       newsletter.remove();
     }

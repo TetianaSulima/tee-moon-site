@@ -2544,3 +2544,347 @@ main.pf-page .pf-more { font-family:'Montserrat',sans-serif; font-size:10px; fon
   .contact-page .tm-contact-newsletter {margin-top:38px; padding-top:22px;}
   .contact-page .tm-contact-newsletter #mlb2-48877838 form.ml-block-form { max-width: 100%; }
 }
+
+
+/* ========================================================================
+   TEE MOON | Layout refinement | December 2026
+   One-image-per-slide HOME; consistent ABOUT headings; compact CONTACT.
+   Works with both language versions and does not change content.json.
+   ======================================================================== */
+:root {
+  --tm-graphite: #555555;
+  --tm-accent-gold: #B49A60;
+}
+
+/* HOME: a slightly taller panoramic carousel, without restoring old blocks. */
+body > main.home-page {
+  width: min(960px, 95%);
+  min-height: 0;
+  justify-content: center;
+}
+body > main.home-page .home-hero {
+  width: 100%;
+  margin: 24px auto 34px;
+}
+body > main.home-page .home-hero-image {
+  height: clamp(235px, 24vw, 320px);
+  min-height: 0;
+  max-height: 38vh;
+}
+
+/* ABOUT: no repeated page-name header, balanced zigzag composition. */
+main.about-page {
+  width: min(960px, 92%);
+  margin-top: 38px;
+}
+main.about-page .about-bio,
+main.about-page .about-statement-layout {
+  align-items: start;
+  gap: clamp(26px, 5vw, 62px);
+}
+main.about-page .about-bio-main {
+  text-align: right;
+  min-width: 0;
+  padding-top: 4px;
+}
+main.about-page .bio-copy-placeholder,
+main.about-page .bio-copy-placeholder .slot-text {
+  text-align: inherit;
+  font-family: 'Manrope', Arial, sans-serif;
+  color: var(--tm-graphite);
+}
+main.about-page .about-statement-layout .stmt-copy,
+main.about-page .about-statement-layout .stmt-copy .slot-text {
+  text-align: left;
+  font-family: 'Manrope', Arial, sans-serif;
+  color: var(--tm-graphite);
+}
+/* All section headings use the same restrained Montserrat treatment. */
+main.about-page h2 {
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: clamp(25px, 2.65vw, 32px);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: .035em;
+  color: var(--tm-graphite);
+  margin-bottom: 21px;
+}
+main.about-page h2::after {
+  background: var(--tm-accent-gold);
+  margin-top: 12px;
+}
+main.about-page .about-bio-main h2::after { margin-left: auto; margin-right: 0; }
+main.about-page .about-statement h2::after { margin-left: 0; margin-right: auto; }
+main.about-page .about-statement > h2 { text-align: left; }
+main.about-page .about-exhibitions,
+main.about-page .about-publications { text-align: right; }
+main.about-page .about-exhibitions h2::after,
+main.about-page .about-publications h2::after { margin-left: auto; margin-right: 0; }
+main.about-page .about-exhibitions-text,
+main.about-page .about-publications-text,
+main.about-page .about-exhibitions-text .slot-text,
+main.about-page .about-publications-text .slot-text {
+  text-align: right;
+  max-width: 100%;
+}
+main.about-page .about-cv { text-align: left; }
+main.about-page .about-cv h2::after { margin-left: 0; margin-right: auto; }
+
+/* Portfolio: an uncluttered image-led grid, READ MORE gold again. */
+main.pf-page { margin-top: 30px; }
+main.pf-page .pf-more,
+main.pf-page .pf-item .pf-more,
+body main.pf-page a.pf-more {
+  color: var(--tm-accent-gold) !important;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .075em;
+}
+main.pf-page .pf-more:hover,
+main.pf-page .pf-more:focus-visible {
+  color: #94783e !important;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* PRINTS: remove duplicated page heading, preserve all artwork and copy. */
+main.prints { margin-top: 33px; }
+
+/* CONTACT: social row first, newsletter second, compact photo/form last. */
+main.contact-page {
+  width: min(960px, 94%);
+  margin: 26px auto 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+main.contact-page > .tm-contact-follow {
+  order: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding: 5px 0 11px;
+  margin: 0;
+}
+main.contact-page > .tm-contact-follow h2 {
+  font: 500 12px/1.4 'Montserrat', Arial, sans-serif;
+  letter-spacing: .08em;
+  color: var(--tm-graphite);
+  margin: 0;
+}
+main.contact-page > .tm-contact-follow .tm-socials { gap: 12px; }
+main.contact-page > .tm-contact-follow .tm-social {
+  color: var(--tm-graphite);
+  font-size: 18px;
+  width: 24px;
+  height: 24px;
+}
+main.contact-page > .tm-contact-newsletter {
+  order: 1;
+  width: min(880px, 100%);
+  margin: 8px auto 18px;
+  padding: 15px 0 15px;
+  border-top: 1px solid #e2d9c7;
+  border-bottom: 1px solid #e2d9c7;
+  text-align: center;
+}
+/* The visible newsletter heading and the form occupy ONE row on desktop.
+   The full-size reCAPTCHA is retained at its native 304px width. */
+main.contact-page > .tm-contact-newsletter .subscribe {
+  display: grid;
+  grid-template-columns: 106px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 0;
+  width: 100%;
+  margin: 0 auto;
+}
+main.contact-page > .tm-contact-newsletter .subscribe > h3 {
+  margin: 0;
+  font: 500 13px/1.35 'Montserrat', Arial, sans-serif;
+  text-align: left;
+  color: var(--tm-graphite);
+  letter-spacing: .025em;
+}
+main.contact-page > .tm-contact-newsletter .subscribe > #mlb2-48877838 {
+  width: 100%;
+  min-width: 0;
+}
+main.contact-page .tm-contact-newsletter #mlb2-48877838 .ml-form-embedBody,
+main.contact-page .tm-contact-newsletter #mlb2-48877838 .ml-form-embedWrapper { padding: 0 !important; margin: 0 !important; }
+main.contact-page .tm-contact-newsletter #mlb2-48877838 .ml-form-embedContent,
+main.contact-page .tm-contact-newsletter #mlb2-48877838 .ml-form-embedContent p { display: none !important; }
+main.contact-page .tm-contact-newsletter #mlb2-48877838 form.ml-block-form {
+  display: grid !important;
+  grid-template-columns: minmax(130px, 1fr) 304px 126px;
+  gap: 10px;
+  align-items: center;
+  max-width: 100%;
+  width: 100%;
+  margin: 0 auto !important;
+}
+main.contact-page .tm-contact-newsletter #mlb2-48877838 form.ml-block-form > div { min-width: 0; }
+main.contact-page .tm-contact-newsletter #mlb2-48877838 .ml-form-formContent,
+main.contact-page .tm-contact-newsletter #mlb2-48877838 .ml-form-fieldRow,
+main.contact-page .tm-contact-newsletter #mlb2-48877838 .ml-field-group,
+main.contact-page .tm-contact-newsletter #mlb2-48877838 input[type=email] {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+main.contact-page .tm-contact-newsletter #mlb2-48877838 input[type=email] {
+  min-height: 39px;
+  height: 39px;
+  padding: 8px 10px;
+}
+main.contact-page .tm-contact-newsletter #mlb2-48877838 .ml-form-recaptcha {
+  float: none !important;
+  width: 304px;
+  margin: 0 !important;
+  justify-self: center;
+  max-width: 100%;
+}
+main.contact-page .tm-contact-newsletter #mlb2-48877838 .ml-form-embedSubmit {
+  width: 126px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+main.contact-page .tm-contact-newsletter #mlb2-48877838 .ml-form-embedSubmit button.primary {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 39px;
+  height: 39px;
+  padding: 6px 9px !important;
+  font: 600 11px/1.3 'Montserrat', Arial, sans-serif !important;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+main.contact-page .contact-page-panel {
+  order: 2;
+  width: min(760px, 100%);
+  min-height: 0;
+  margin: 16px auto 0;
+  display: grid;
+  grid-template-columns: minmax(0, 41%) minmax(0, 59%);
+  align-items: stretch;
+}
+main.contact-page .contact-page-photo-placeholder {
+  min-height: 0;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-color: #faf8f2 !important;
+}
+main.contact-page .contact-page-form-area {
+  min-width: 0;
+  padding: 19px 23px;
+  align-items: center;
+}
+main.contact-page .contact-page-form {
+  gap: 8px;
+}
+main.contact-page .contact-page-form input,
+main.contact-page .contact-page-form textarea {
+  padding: 8px 11px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+main.contact-page .contact-page-form input { height: 38px; }
+main.contact-page .contact-page-form textarea { height: 80px; min-height: 80px; }
+main.contact-page .contact-page-form button {
+  min-height: 36px;
+  min-width: 96px;
+  padding: 7px 16px;
+  margin-top: 0;
+  font-size: 11px;
+}
+
+@media (max-width: 800px) {
+  main.contact-page > .tm-contact-newsletter .subscribe {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  main.contact-page > .tm-contact-newsletter .subscribe > h3 { text-align: center; }
+  main.contact-page .tm-contact-newsletter #mlb2-48877838 form.ml-block-form {
+    grid-template-columns: minmax(160px, 1fr) 304px;
+    max-width: 610px;
+    justify-content: center;
+  }
+  main.contact-page .tm-contact-newsletter #mlb2-48877838 .ml-form-embedSubmit {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+  main.contact-page .contact-page-panel { grid-template-columns: 40% 60%; }
+}
+@media (max-width: 700px) {
+  body > main.home-page .home-hero-image {
+    height: clamp(185px, 43vw, 275px);
+    max-height: 42vh;
+  }
+  main.about-page { margin-top: 24px; }
+  main.about-page .about-bio,
+  main.about-page .about-statement-layout { grid-template-columns: 1fr; gap: 20px; }
+  main.about-page .about-bio-main,
+  main.about-page .about-statement > h2,
+  main.about-page .about-statement-layout .stmt-copy,
+  main.about-page .about-exhibitions,
+  main.about-page .about-publications,
+  main.about-page .about-cv,
+  main.about-page .bio-copy-placeholder,
+  main.about-page .about-exhibitions-text,
+  main.about-page .about-publications-text,
+  main.about-page .about-exhibitions-text .slot-text,
+  main.about-page .about-publications-text .slot-text { text-align: left; }
+  main.about-page h2 {
+    font-size: clamp(21px, 5vw, 27px);
+    margin-bottom: 16px;
+  }
+  main.about-page h2::after,
+  main.about-page .about-bio-main h2::after,
+  main.about-page .about-exhibitions h2::after,
+  main.about-page .about-publications h2::after { margin-left: 0; margin-right: auto; }
+  main.contact-page { width: min(520px, 93%); }
+  main.contact-page .contact-page-panel {
+    grid-template-columns: 1fr;
+    width: min(460px, 100%);
+    margin-top: 14px;
+  }
+  main.contact-page .contact-page-photo-placeholder {
+    aspect-ratio: 2/3;
+    width: min(260px, 100%);
+    margin: 10px auto;
+    min-height: 0;
+    background-size: contain !important;
+  }
+  main.contact-page .contact-page-form-area {
+    border-left: 0;
+    border-top: 2px solid var(--tm-accent-gold);
+    padding: 18px 19px;
+  }
+}
+@media (max-width: 650px) {
+  main.contact-page .tm-contact-newsletter #mlb2-48877838 form.ml-block-form {
+    display: flex !important;
+    flex-direction: column;
+    max-width: 360px;
+    gap: 10px;
+  }
+  main.contact-page .tm-contact-newsletter #mlb2-48877838 .ml-form-embedSubmit {
+    width: 152px !important;
+  }
+  main.contact-page .tm-contact-newsletter #mlb2-48877838 .ml-form-recaptcha { align-self: center; }
+}
+@media (max-width: 360px) {
+  main.contact-page .tm-contact-newsletter #mlb2-48877838 form.ml-block-form { max-width: 100%; }
+  main.contact-page .tm-contact-newsletter #mlb2-48877838 .ml-form-recaptcha { max-width: 100%; }
+}
