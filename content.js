@@ -296,13 +296,12 @@
 
     const follow = footer.querySelector('.follow');
     if (follow && !follow.querySelector('.socials')) {
-      // No social profile URLs have been configured; do not direct visitors to unrelated accounts.
-      // These two symbols are decorative until the artist provides her profile URLs.
+      // Official Tee Moon profiles. Open social links in a new tab.
       const socials = document.createElement('div');
       socials.className = 'socials tm-socials';
       socials.innerHTML =
-        '<span class="tm-social tm-social-pending" title="Instagram profile link to be added" aria-label="Instagram (link pending)"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span>' +
-        '<span class="tm-social tm-social-pending" title="Facebook profile link to be added" aria-label="Facebook (link pending)"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></span>' +
+        '<a class="tm-social" href="https://www.instagram.com/tee_moon_/" target="_blank" rel="noopener noreferrer" aria-label="Tee Moon on Instagram" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>' +
+        '<a class="tm-social" href="https://www.facebook.com/teemoonart/" target="_blank" rel="noopener noreferrer" aria-label="Tee Moon on Facebook" title="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>' +
         '<a class="tm-social" href="contact.html" aria-label="Contact Tee Moon" title="Contact Tee Moon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></a>';
       follow.appendChild(socials);
     }
