@@ -3100,7 +3100,7 @@ main.prints .prints-gallery {
 }
 /* ABOUT — размер фотографии */
 
-@media (min-width: 701px) {
+@media (min-width: 501px) {
   main.about-page .about-bio {
     grid-template-columns: minmax(0, 1fr) 260px;
   }
@@ -3110,7 +3110,7 @@ main.prints .prints-gallery {
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 500px) {
   main.about-page .bio-photo-placeholder {
     width: 220px;
     max-width: 100%;
