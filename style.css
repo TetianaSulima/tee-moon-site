@@ -3118,16 +3118,23 @@ main.prints .prints-gallery {
   }
 }
 
-/* ABOUT — уменьшаем расстояния между разделами */
+main.about-page {
+  margin-top: 14px !important;
+}
+
+main.about-page .about-bio {
+  min-height: 0 !important;
+  padding-bottom: 0 !important;
+}
 
 main.about-page .about-statement {
-  margin-top: 18px;
-  padding-top: 16px;
+  margin-top: 14px !important;
+  padding-top: 14px !important;
 }
 
 main.about-page .about-exhibitions,
 main.about-page .about-publications,
 main.about-page .about-cv {
-  margin-top: 22px;
-  padding-top: 16px;
+  margin-top: 20px !important;
+  padding-top: 16px !important;
 }
