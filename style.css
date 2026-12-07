@@ -3138,3 +3138,49 @@ main.about-page .about-cv {
   margin-top: 20px !important;
   padding-top: 16px !important;
 }
+
+/* ABOUT — выравнивание текста слева */
+
+main.about-page .about-bio-main,
+main.about-page .bio-copy-placeholder,
+main.about-page .bio-copy-placeholder *,
+main.about-page .about-statement,
+main.about-page .stmt-copy,
+main.about-page .stmt-copy *,
+main.about-page .about-exhibitions,
+main.about-page .about-exhibitions-text,
+main.about-page .about-exhibitions-text *,
+main.about-page .about-publications,
+main.about-page .about-publications-text,
+main.about-page .about-publications-text * {
+  text-align: left !important;
+}
+
+/* Заголовки и золотые линии слева */
+
+main.about-page .about-bio-main h2,
+main.about-page .about-statement h2,
+main.about-page .about-exhibitions h2,
+main.about-page .about-publications h2 {
+  text-align: left !important;
+}
+
+main.about-page .about-bio-main h2::after,
+main.about-page .about-statement h2::after,
+main.about-page .about-exhibitions h2::after,
+main.about-page .about-publications h2::after {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+/* ARTIST CV — оставляем по центру */
+
+main.about-page .about-cv,
+main.about-page .about-cv h2 {
+  text-align: center !important;
+}
+
+main.about-page .about-cv h2::after {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
