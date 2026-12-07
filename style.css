@@ -3098,3 +3098,22 @@ main.prints .prints-gallery {
     white-space: normal;
   }
 }
+/* ABOUT — размер фотографии */
+
+@media (min-width: 701px) {
+  main.about-page .about-bio {
+    grid-template-columns: minmax(0, 1fr) 260px;
+  }
+
+  main.about-page .bio-photo-placeholder {
+    width: 260px;
+  }
+}
+
+@media (max-width: 700px) {
+  main.about-page .bio-photo-placeholder {
+    width: 220px;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+}
