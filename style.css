@@ -3117,3 +3117,17 @@ main.prints .prints-gallery {
     margin: 0 auto;
   }
 }
+
+/* ABOUT — уменьшаем расстояния между разделами */
+
+main.about-page .about-statement {
+  margin-top: 18px;
+  padding-top: 16px;
+}
+
+main.about-page .about-exhibitions,
+main.about-page .about-publications,
+main.about-page .about-cv {
+  margin-top: 22px;
+  padding-top: 16px;
+}
