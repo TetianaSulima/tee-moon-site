@@ -7,6 +7,76 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="pages.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* PRINTS shop actions: page-scoped to preserve evolving global style.css */
+    main.prints .prints-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+      gap: clamp(18px, 3.5vw, 44px);
+    }
+    main.prints .prints-intro-copy { min-width: 0; }
+    main.prints .prints-intro-copy .description { margin: 0; }
+    main.prints .prints-sales-note { margin-top: 16px; }
+    main.prints .prints-sales-note p {
+      margin: 0;
+      min-height: 0;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #555555;
+      text-align: left;
+    }
+    main.prints .prints-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-self: start;
+      justify-self: end;
+      align-items: stretch;
+      margin-top: 0;
+      min-width: min(225px, 100%);
+    }
+    main.prints .prints-actions .contact-button,
+    main.prints .prints-actions .saatchi-button {
+      box-sizing: border-box;
+      width: 100%;
+      margin: 0;
+      min-height: 42px;
+      padding: 11px 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      text-align: center;
+      text-decoration: none;
+      border: 1px solid #B49A60;
+      background: transparent;
+      color: #555555;
+      font: 500 11px/1.45 'Montserrat', Arial, sans-serif;
+      letter-spacing: .035em;
+      white-space: normal;
+      border-radius: 0;
+      transition: background-color .2s ease, color .2s ease;
+    }
+    main.prints .prints-actions .saatchi-button:hover,
+    main.prints .prints-actions .contact-button:hover,
+    main.prints .prints-actions .saatchi-button:focus-visible,
+    main.prints .prints-actions .contact-button:focus-visible {
+      background: #B49A60;
+      color: #fff;
+    }
+    main.prints .prints-actions .saatchi-button i { font-size: 12px; }
+    html[lang="uk"] .prints-english,
+    html:not([lang="uk"]) .prints-ukrainian { display: none !important; }
+    @media (max-width: 650px) {
+      main.prints .prints-intro { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      main.prints .prints-actions { justify-self: end; min-width: 0; width: min(245px, 100%); }
+      main.prints .prints-sales-note { margin-top: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      main.prints .prints-actions a { transition: none; }
+    }
+  </style>
 </head>
 <body>
 
@@ -34,14 +104,28 @@
 <main class="prints">
 
   <div class="prints-intro">
-    <div class="description">
+    <div class="prints-intro-copy">
+      <div class="description">
       <p></p>
       <p></p>
       <p></p>
       <p></p>
       <p></p>
     </div>
-    <a href="contact.html" class="contact-button">CONTACT ME</a>
+    <div class="prints-sales-note">
+      <p class="prints-english" lang="en">Selected fine art prints are available in different sizes and editions. For availability, special requests, or custom print options, please get in touch.</p>
+      <p class="prints-ukrainian" lang="uk">Вибрані художні відбитки доступні в різних розмірах і тиражах. Щоб уточнити наявність або обговорити індивідуальне замовлення, зв’яжіться зі мною.</p>
+    </div>
+    </div>
+    <div class="prints-actions" aria-label="Print inquiries and shop">
+      <a href="contact.html" class="contact-button">CONTACT ME</a>
+      <a class="saatchi-button" href="https://www.saatchiart.com/account/profile/3029307" target="_blank" rel="noopener noreferrer" aria-label="Shop Tee Moon artworks on Saatchi Art (opens in a new tab)">
+        <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+        <span class="prints-english" lang="en">SHOP ON SAATCHI ART</span>
+        <span class="prints-ukrainian" lang="uk">ПРИДБАТИ НА SAATCHI ART</span>
+        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+      </a>
+    </div>
   </div>
 
   <div class="prints-gallery">
